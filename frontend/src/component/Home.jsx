@@ -5,7 +5,7 @@ import { Howl } from "howler";
 
 // --- SOUNDS ---
 const clickSound = new Howl({
-  src: ["https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"],
+  src: ["fireSound.mp3"],
   volume: 0.4,
 });
 
@@ -206,7 +206,8 @@ function Home() {
     clickSound.play();
 
     try {
-      const res = await fetch("http://localhost:5000/analyze", {
+      // fetch(`${import.meta.env.VITE_API_URL}/analyze`);
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username }),
