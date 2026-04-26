@@ -6,7 +6,14 @@ dotenv.config();
 const app = express();
 
 //middlewares
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",           // local frontend
+    "https://aagit-2.onrender.com" // deployed frontend (replace this)
+  ],
+  methods: ["GET", "POST"],
+  credentials: true
+}));
 app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
@@ -60,7 +67,7 @@ app.post("/analyze", async (req, res) => {
         message: "AI response failed"
       });
     }
-    
+
     // ✅ Step 5: Send response
     res.json({
       success: true,
